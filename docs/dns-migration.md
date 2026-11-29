@@ -17,9 +17,9 @@ flowchart TD
 
 ## 0. Prerequisites
 
-Credentials live encrypted in DivitMittal/infra-nixCfg-secrets and are
-decrypted at run time by `scripts/read-secret` (needs the agenix key at
-`~/.ssh/agenix/id_ed25519` and a checkout of that repo):
+Credentials live encrypted in Qezta/secrets and are decrypted at run time
+by `scripts/read-secret --org`. See the README's credential setup for the
+checkout, identity, and migration order:
 
 | Secret | Use |
 | --- | --- |

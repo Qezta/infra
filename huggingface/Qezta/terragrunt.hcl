@@ -21,13 +21,13 @@ generate "terranix" {
 }
 
 locals {
-  secret      = "${get_repo_root()}/scripts/read-secret"
-  org_secrets = get_env("QEZTA_ORG_SECRETS_REPO", "${get_env("HOME")}/Projects/qezta/secrets")
+  secret = "${get_repo_root()}/scripts/read-secret"
   # Terragrunt evaluates both arms of an HCL conditional, so the override is
   # handled in the shell: an exported HF_TOKEN_QEZTA means nothing is decrypted.
   hf_token = run_cmd(
     "--terragrunt-quiet", "sh", "-c",
-    "if [ -n \"$${HF_TOKEN_QEZTA:-}\" ]; then printf %s \"$HF_TOKEN_QEZTA\"; else QEZTA_SECRETS_REPO='${local.org_secrets}' QEZTA_SECRETS_REF=origin/main '${local.secret}' forge/huggingface/tofu.age; fi",
+    "if [ -n \"$${HF_TOKEN_QEZTA:-}\" ]; then printf %s \"$HF_TOKEN_QEZTA\"; else \"$1\" --org forge/huggingface/tofu.age; fi",
+    "sh", local.secret,
   )
 }
 
@@ -36,7 +36,7 @@ terraform {
     commands = ["init", "plan", "apply", "destroy", "import", "refresh", "output", "state", "validate"]
     env_vars = {
       # Read by the m11s-io/huggingface provider and by the org card scripts.
-      HF_TOKEN = local.hf_token
+      HF_TOKEN                 = local.hf_token
       HF_HUB_DISABLE_TELEMETRY = "1"
     }
   }

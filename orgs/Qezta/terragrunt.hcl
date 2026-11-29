@@ -18,8 +18,7 @@ generate "terranix" {
 # from Qezta/secrets, not infra-nixCfg-secrets. Override the checkout with
 # QEZTA_ORG_SECRETS_REPO.
 locals {
-  secret      = "${get_repo_root()}/scripts/read-secret"
-  org_secrets = get_env("QEZTA_ORG_SECRETS_REPO", "${get_env("HOME")}/Projects/qezta/qezta-secrets")
+  secret = "${get_repo_root()}/scripts/read-secret"
 
   actions_secret_sources = {
     metrics_token = "forge/github/metrics.age"
@@ -29,9 +28,7 @@ locals {
 inputs = {
   github_actions_secret_values = {
     for name, path in local.actions_secret_sources :
-    name => run_cmd("--terragrunt-quiet", "env",
-      "QEZTA_SECRETS_REPO=${local.org_secrets}", "QEZTA_SECRETS_REF=origin/main",
-    local.secret, path)
+    name => run_cmd("--terragrunt-quiet", local.secret, "--org", path)
   }
 
   github_token = get_env(
