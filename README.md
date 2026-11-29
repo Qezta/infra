@@ -128,6 +128,28 @@ flowchart LR
 | Rulesets | `terranix/qezta-rulesets.nix` | Public repos: PRs required, no force push or deletion; admins bypass only within a PR |
 | Org settings | `terranix/qezta-org.nix` | Behind a flag; requiring 2FA must be done by hand (not in the API) |
 
+## Credential setup
+
+The GitHub, Hugging Face, DNS, and Vercel provider credentials come from
+`Qezta/secrets`. Check it out at `~/Projects/qezta/secrets` or set
+`QEZTA_ORG_SECRETS_REPO`. The reader uses the committed `origin/main` files
+by default (`QEZTA_ORG_SECRETS_REF` overrides that) and the age identity at
+`~/.ssh/agenix/id_ed25519` (`AGE_IDENTITY` overrides that). The portfolio's
+Gemini input still reads the existing personal key. Do not rotate it or
+delete shared credentials as part of this migration.
+
+Before rolling out the infra wiring, publish and fetch the org ciphertexts,
+verify decryption with the deployment identity, and run provider-backed DNS
+and Vercel plans without applying. The org Cloudflare token, Spaceship API
+secret, and Vercel token differ from the personal values, so decryption is
+not proof of provider access. Check the Spaceship key and secret together.
+For local pre-publication checks, set `QEZTA_ORG_SECRETS_REF=HEAD` with the
+org secrets checkout at the intended commit.
+
+The legacy OS configuration repository was removed as a flake input because
+no flake output, module, or script consumed it. This flake builds from its
+own Terranix modules and pinned tooling, without a personal OS checkout.
+
 ## DNS
 
 `qezta.com` is moving from Spaceship DNS to Cloudflare (Spaceship stays the

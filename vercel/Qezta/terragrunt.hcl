@@ -1,5 +1,5 @@
-# Qezta's Vercel projects (divit, site). Credentials are decrypted at run time
-# from DivitMittal/infra-nixCfg-secrets by scripts/read-secret.
+# Qezta's Vercel projects (divit, site). The Vercel token comes from
+# Qezta/secrets. divit's existing Gemini key stays in the personal store.
 include "root" {
   path = find_in_parent_folders("root.hcl")
 }
@@ -24,7 +24,7 @@ terraform {
   extra_arguments "credentials" {
     commands = ["init", "plan", "apply", "destroy", "import", "refresh", "output", "state", "validate"]
     env_vars = {
-      VERCEL_API_TOKEN = run_cmd("--terragrunt-quiet", local.secret, "cloud/vercel/api_token.age")
+      VERCEL_API_TOKEN = run_cmd("--terragrunt-quiet", local.secret, "--org", "cloud/vercel/api_token.age")
     }
   }
 }
