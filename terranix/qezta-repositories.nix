@@ -51,9 +51,6 @@
     visibility = "public";
     topics = ["dns" "github" "infrastructure" "nix" "opentofu" "qezta" "spaceship" "terragrunt" "terranix"];
     delete_branch_on_merge = false;
-    ## Live value at migration time; flip to "read" once its workflows all
-    ## declare `permissions:` explicitly.
-    workflow_permissions = "write";
   };
   "qezta-website" = {
     ## Decommissioned 2026-11-19: divit.qezta.com and qezta.com now deploy
