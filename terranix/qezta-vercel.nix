@@ -1,35 +1,9 @@
 ## Qezta's Vercel projects: Git links, domains and environment variables.
-## divit and site already exist (re-linked from the old qezta-website monorepo
-## on 2026-11-19) and are adopted with import blocks. A project without an
-## `id` is created by OpenTofu, along with its domains.
-##
-## Optional per-project keys:
-##   id                Vercel project id; set = import, unset = create
-##   framework         Vercel framework preset (default "sveltekit-1"; null = Other)
-##   output_directory  default ".svelte-kit/output"
+## The project list lives in qezta-vercel-projects.nix.
 {lib, ...}: let
   team = "team_niNYtJlHGjDXFsSzntAp6eNH"; # divit-mittals-projects
 
-  projects = {
-    divit = {
-      id = "prj_ic8E9d2QWI3dRQzqFIQiNIV3Cq0S";
-      repo = "Qezta/divit";
-      domains = ["divit.qezta.com" "www.divit.qezta.com"];
-    };
-    site = {
-      id = "prj_szHMwhdvbqe9p6ZodaKI0iAfm7e4";
-      repo = "Qezta/site";
-      domains = ["qezta.com" "www.qezta.com"];
-    };
-    ## Zola static site. Its vercel.json installs a pinned Zola and builds
-    ## into public/, so the project only needs the Other preset.
-    blog = {
-      repo = "Qezta/blog";
-      domains = ["blog.divit.qezta.com"];
-      framework = null;
-      output_directory = "public";
-    };
-  };
+  projects = import ./qezta-vercel-projects.nix;
 
   existing = lib.filterAttrs (_: p: p ? id) projects;
 

@@ -308,3 +308,24 @@ def test_org_card_drift_feeds_its_trigger(huggingface):
     card = huggingface["resource"]["terraform_data"]["org_card"]
     assert probe["query"]["card"] == card["triggers_replace"]["card"]
     assert card["triggers_replace"]["remote"] == "${data.external.org_card_state.result.state}"
+
+
+def test_vercel_app_can_reach_every_vercel_repo(vercel, github):
+    # Vercel only links and deploys repositories its GitHub app can see.
+    if "github_app_installation_repository" not in github.get("resource", {}):
+        pytest.skip("Vercel installation id not set in qezta-vercel-github-app.nix")
+    granted = set(github["locals"]["vercel_app_repos"])
+    for key, p in vercel["resource"]["vercel_project"].items():
+        assert p["git_repository"]["repo"].removeprefix("Qezta/") in granted, key
+
+
+def test_vercel_app_access_is_imported_only_for_existing_projects(vercel, github):
+    if "github_app_installation_repository" not in github.get("resource", {}):
+        pytest.skip("Vercel installation id not set in qezta-vercel-github-app.nix")
+    prefix = 'github_app_installation_repository.vercel["'
+    imported = {i["to"].removeprefix(prefix).removesuffix('"]') for i in github["import"] if i["to"].startswith(prefix)}
+    new = set(vercel["locals"]["new_projects"])
+    projects = vercel["resource"]["vercel_project"]
+    for key, p in projects.items():
+        repo = p["git_repository"]["repo"].removeprefix("Qezta/")
+        assert (repo in imported) == (key not in new), key

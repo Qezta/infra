@@ -127,6 +127,7 @@ flowchart LR
 | Repository access | derived | Each system's owner team gets its role's permission; CODEOWNERS teams get at least `push` |
 | Rulesets | `terranix/qezta-rulesets.nix` | Public repos: PRs required, no force push or deletion; admins bypass only within a PR |
 | Org settings | `terranix/qezta-org.nix` | Behind a flag; requiring 2FA must be done by hand (not in the API) |
+| Vercel app access | `terranix/qezta-vercel-github-app.nix` | Grants the Vercel GitHub app each Vercel project's repo (from `qezta-vercel-projects.nix`); off until its installation id is set |
 
 ## Credential setup
 
