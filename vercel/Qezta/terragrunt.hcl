@@ -1,4 +1,4 @@
-# Qezta's Vercel projects (divit, site). The Vercel token comes from
+# Qezta's Vercel projects (divit, site, blog). The Vercel token comes from
 # Qezta/secrets. divit's existing Gemini key stays in the personal store.
 include "root" {
   path = find_in_parent_folders("root.hcl")
