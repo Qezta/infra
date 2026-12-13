@@ -58,9 +58,5 @@
         systems.follows = "systems";
       };
     };
-    OS-nixCfg = {
-      url = "github:DivitMittal/OS-nixCfg";
-      flake = false;
-    };
   };
 }
