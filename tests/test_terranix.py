@@ -253,10 +253,25 @@ def test_vercel_git_repos_are_managed_in_github(vercel, github):
 
 
 def test_vercel_imports_cover_every_project_and_domain(vercel):
+    # Projects listed in locals.new_projects are created, with their domains.
     targets = {i["to"] for i in vercel["import"]}
-    for kind in ("vercel_project", "vercel_project_domain"):
-        for key in vercel["resource"][kind]:
-            assert f"{kind}.{key}" in targets, f"{kind}.{key} would be created instead of adopted"
+    new = set(vercel["locals"]["new_projects"])
+    for key in vercel["resource"]["vercel_project"]:
+        if key in new:
+            assert f"vercel_project.{key}" not in targets, key
+        else:
+            assert f"vercel_project.{key}" in targets, f"vercel_project.{key} would be created instead of adopted"
+    for key, d in vercel["resource"]["vercel_project_domain"].items():
+        project = d["project_id"].removeprefix("${vercel_project.").removesuffix(".id}")
+        if project not in new:
+            assert f"vercel_project_domain.{key}" in targets, f"vercel_project_domain.{key} would be created instead of adopted"
+
+
+def test_new_vercel_projects_have_no_import(vercel):
+    imported = {i["to"] for i in vercel["import"]}
+    for name in vercel["locals"]["new_projects"]:
+        assert name in vercel["resource"]["vercel_project"], name
+        assert f"vercel_project.{name}" not in imported, name
 
 
 # ---------------------------------------------------------------- Hugging Face

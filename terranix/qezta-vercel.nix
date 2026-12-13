@@ -1,6 +1,12 @@
 ## Qezta's Vercel projects: Git links, domains and environment variables.
-## The projects already exist (re-linked from the old qezta-website monorepo
-## on 2026-11-19) and are adopted with import blocks.
+## divit and site already exist (re-linked from the old qezta-website monorepo
+## on 2026-11-19) and are adopted with import blocks. A project without an
+## `id` is created by OpenTofu, along with its domains.
+##
+## Optional per-project keys:
+##   id                Vercel project id; set = import, unset = create
+##   framework         Vercel framework preset (default "sveltekit-1"; null = Other)
+##   output_directory  default ".svelte-kit/output"
 {lib, ...}: let
   team = "team_niNYtJlHGjDXFsSzntAp6eNH"; # divit-mittals-projects
 
@@ -15,13 +21,23 @@
       repo = "Qezta/site";
       domains = ["qezta.com" "www.qezta.com"];
     };
+    ## Zola static site. Its vercel.json installs a pinned Zola and builds
+    ## into public/, so the project only needs the Other preset.
+    blog = {
+      repo = "Qezta/blog";
+      domains = ["blog.divit.qezta.com"];
+      framework = null;
+      output_directory = "public";
+    };
   };
+
+  existing = lib.filterAttrs (_: p: p ? id) projects;
 
   domainKey = d: lib.replaceStrings ["."] ["_"] d;
   domains = lib.concatLists (lib.mapAttrsToList (project: p:
     map (d: {
       inherit project d;
-      inherit (p) id;
+      id = p.id or null;
     })
     p.domains)
   projects);
@@ -47,9 +63,9 @@ in {
     vercel_project =
       lib.mapAttrs (name: p: {
         inherit name;
-        framework = "sveltekit-1";
+        framework = p.framework or "sveltekit-1";
         node_version = "24.x";
-        output_directory = ".svelte-kit/output";
+        output_directory = p.output_directory or ".svelte-kit/output";
         resource_config = {
           fluid = true;
           function_default_regions = ["iad1"];
@@ -91,15 +107,19 @@ in {
     };
   };
 
+  ## Projects created here (no id); the invariant tests exempt them from the
+  ## import check.
+  locals.new_projects = lib.attrNames (lib.filterAttrs (_: p: !(p ? id)) projects);
+
   import =
     lib.mapAttrsToList (name: p: {
       to = "vercel_project.${name}";
       inherit (p) id;
     })
-    projects
+    existing
     ++ map (x: {
       to = "vercel_project_domain.${domainKey x.d}";
       id = "${x.id}/${x.d}";
     })
-    domains;
+    (builtins.filter (x: x.id != null) domains);
 }

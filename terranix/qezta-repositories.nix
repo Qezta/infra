@@ -30,6 +30,13 @@
     topics = ["gemini" "personal-website" "portfolio" "qezta" "rag" "svelte" "sveltekit" "typescript" "vercel"];
     delete_branch_on_merge = false;
   };
+  "blog" = {
+    description = "blog.divit.qezta.com: Divit's dev blog, built with Zola";
+    homepage_url = "https://blog.divit.qezta.com";
+    visibility = "public";
+    topics = ["blog" "nix" "qezta" "static-site" "vercel" "zola"];
+    delete_branch_on_merge = false;
+  };
   "company" = {
     description = "Qezta's company spec: people, roles, policies, processes and finance as code (private)";
     visibility = "private";
