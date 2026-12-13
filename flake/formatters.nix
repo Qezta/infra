@@ -4,7 +4,12 @@
   perSystem = {pkgs, ...}: {
     treefmt = {
       projectRootFile = "flake.nix";
-      settings.global.excludes = [".github/*"];
+      settings.global.excludes = [
+        ".github/*"
+        ## Hugging Face reads this card's YAML front matter; mdformat
+        ## flattens it into a heading.
+        "huggingface/org-card/README.md"
+      ];
       flakeCheck = false;
       programs = {
         alejandra.enable = true;
