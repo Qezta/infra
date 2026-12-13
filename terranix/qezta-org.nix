@@ -44,12 +44,27 @@ in {
     ];
   };
 
-  ## Current policy, codified. TODO(divit): switch to allowed_actions =
-  ## "selected" and sha_pinning_required = true once every repo pins by SHA.
+  ## Actions run only from GitHub, from Qezta itself, or from the publishers
+  ## listed here, and every `uses:` must name a full commit SHA. Pins live in
+  ## infra-nixCfg's lib/gha-pins.nix; a new third-party action needs a line
+  ## here before a workflow can use it.
   resource.github_actions_organization_permissions.qezta = {
     count = enabled;
     enabled_repositories = "all";
-    allowed_actions = "all";
+    allowed_actions = "selected";
+    allowed_actions_config = {
+      github_owned_allowed = true;
+      verified_allowed = false;
+      patterns_allowed = [
+        "DeterminateSystems/magic-nix-cache-action@*"
+        "DeterminateSystems/update-flake-lock@*"
+        "googleapis/release-please-action@*"
+        "lowlighter/metrics@*"
+        "nixbuild/nix-quick-install-action@*"
+        "peter-evans/create-pull-request@*"
+      ];
+    };
+    sha_pinning_required = true;
   };
 
   locals.org_members = members;
