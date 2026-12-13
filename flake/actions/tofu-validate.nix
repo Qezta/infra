@@ -4,7 +4,7 @@
 _: let
   pinned = {
     checkout = "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1"; # v7.0.1
-    nixInstall = "nixbuild/nix-quick-install-action@9f63be77f412a248c9d9a65a4c82cf066cdf8f0c"; # v35
+    nixInstall = "nixbuild/nix-quick-install-action@e0ea8f6061c766e5c1d927cea8be769a1c5108a9"; # v36
     nixCache = "DeterminateSystems/magic-nix-cache-action@84c0677f58dcedf3b91f8223ce36a9ea5b3c84b7"; # v15
   };
   paths = ["terranix/**" "data/**" "orgs/**" "dns/**" "vercel/**" "huggingface/**" "flake.lock" "flake/terranix*.nix" "flake/actions/tofu-validate.nix"];
