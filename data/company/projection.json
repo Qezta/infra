@@ -58,6 +58,22 @@
   },
   "specVersion": "0.1.0",
   "systems": {
+    "blog": {
+      "codeowners": [
+        {
+          "owners": [
+            "engineering"
+          ],
+          "pattern": "*"
+        }
+      ],
+      "description": "blog.divit.qezta.com: Divit's dev blog, built with Zola (Vercel project `blog`).",
+      "domain": "web",
+      "lifecycle": "experimental",
+      "owner": "engineering",
+      "repo": "Qezta/blog",
+      "type": "website"
+    },
     "company": {
       "codeowners": [
         {
