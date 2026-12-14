@@ -14,5 +14,5 @@ copy the file over (the sync will be automated).
 
 | Field | Value |
 | --- | --- |
-| Source | `Qezta/company@92c91f7e5d461a36cdd527fdf4a646f49febab9b` |
-| Synced | 2026-11-19 |
+| Source | `Qezta/company@8b30f44ba79ea15eaad3bddf2c1ad6a42f662f3c` |
+| Synced | 2026-12-14 |
