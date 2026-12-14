@@ -35,6 +35,14 @@
       content = "4deef02f11d29c72.vercel-dns-017.com";
       comment = "Vercel: www.divit.qezta.com";
     };
+    blog-divit = {
+      type = "CNAME";
+      name = "blog.divit";
+      ## Vercel's generic target. Its project-specific one (as for divit) is
+      ## only known once the project exists; swap it in then if you like.
+      content = "cname.vercel-dns.com";
+      comment = "Vercel: blog.divit.qezta.com";
+    };
     divit-dnslink = {
       type = "TXT";
       name = "_dnslink.divit";
