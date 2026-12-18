@@ -83,9 +83,12 @@ in {
       lib.nameValuePair (domainKey x.d) {
         project_id = "\${vercel_project.${x.project}.id}";
         domain = x.d;
+        ## One host per site, so search engines don't index duplicates.
         redirect =
           if x.d == "qezta.com"
           then "www.qezta.com"
+          else if x.d == "www.divit.qezta.com"
+          then "divit.qezta.com"
           else null;
         redirect_status_code =
           if x.d == "divit.qezta.com"
