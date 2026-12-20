@@ -216,6 +216,15 @@ def test_org_settings_stay_opt_in(github):
     assert github["resource"]["github_organization_settings"]["qezta"]["count"] == "${var.manage_org_settings ? 1 : 0}"
 
 
+def test_org_actions_must_be_sha_pinned(github):
+    # Its own switch, on by default, so a normal apply creates and keeps it.
+    assert github["variable"]["manage_actions_policy"]["default"] is True
+    perms = github["resource"]["github_actions_organization_permissions"]["qezta"]
+    assert perms["count"] == "${var.manage_actions_policy ? 1 : 0}"
+    assert perms["sha_pinning_required"] is True
+    assert perms["allowed_actions"] == "selected"
+
+
 # ---------------------------------------------------------------- Vercel (+ cross-stack)
 
 

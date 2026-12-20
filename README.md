@@ -76,9 +76,12 @@ cd orgs/Qezta
 terragrunt plan                  # uses GITHUB_TOKEN_QEZTA, else `gh auth token`
 ```
 
-Org settings, Actions policy and membership need a token with `admin:org`
-and are off unless `QEZTA_MANAGE_ORG_SETTINGS=true` (with
-`QEZTA_ORG_BILLING_EMAIL` set). Never commit state, `.tfvars` or tokens.
+The org Actions policy (allowed actions, required SHA pins) is managed by
+default and needs a token with `admin:org`; set
+`QEZTA_MANAGE_ACTIONS_POLICY=false` to leave it alone. Org settings and
+membership also need `admin:org` and are off unless
+`QEZTA_MANAGE_ORG_SETTINGS=true` (with `QEZTA_ORG_BILLING_EMAIL` set). Never
+commit state, `.tfvars` or tokens.
 
 ## Architecture
 
@@ -113,7 +116,7 @@ flowchart LR
   tn --> t2["qezta-repositories.nix<br/>repository map"]
   tn --> t3["qezta-teams.nix<br/>teams · members · access"]
   tn --> t4["qezta-rulesets.nix<br/>default-branch rulesets"]
-  tn --> t5["qezta-org.nix<br/>org settings (flagged)"]
+  tn --> t5["qezta-org.nix<br/>Actions policy · org settings (flagged)"]
   tn --> t6["qezta-ci.nix<br/>infra-apply environment"]
   tn --> t7["qezta-dns.nix<br/>Cloudflare DNS · Email Routing"]
 ```
@@ -126,7 +129,8 @@ flowchart LR
 | Teams and members | `data/company/projection.json` | Flat teams (`founders`, `engineering`, `security`); org owners are maintainers |
 | Repository access | derived | Each system's owner team gets its role's permission; CODEOWNERS teams get at least `push` |
 | Rulesets | `terranix/qezta-rulesets.nix` | Public repos: PRs required, no force push or deletion; admins bypass only within a PR |
-| Org settings | `terranix/qezta-org.nix` | Behind a flag; requiring 2FA must be done by hand (not in the API) |
+| Actions policy | `terranix/qezta-org.nix` | On by default (`QEZTA_MANAGE_ACTIONS_POLICY`); allow-listed actions only, every `uses:` pinned to a SHA |
+| Org settings | `terranix/qezta-org.nix` | Behind a flag (`QEZTA_MANAGE_ORG_SETTINGS`); requiring 2FA must be done by hand (not in the API) |
 | Vercel app access | `terranix/qezta-vercel-github-app.nix` | Grants the Vercel GitHub app each Vercel project's repo (from `qezta-vercel-projects.nix`); off until its installation id is set |
 
 ## Credential setup

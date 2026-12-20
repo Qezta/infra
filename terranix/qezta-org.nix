@@ -1,18 +1,30 @@
-## Organization-level settings and membership. Off by default: managing them
-## needs a token with the admin:org scope. Turn on with
-## QEZTA_MANAGE_ORG_SETTINGS=true (see orgs/Qezta/terragrunt.hcl).
+## Organization-level settings, Actions policy and membership. Each needs a
+## token with the admin:org scope.
+##
+## - Actions policy: on by default, so a normal plan/apply keeps it. Turn off
+##   with QEZTA_MANAGE_ACTIONS_POLICY=false.
+## - Org settings and membership: off by default. Turn on with
+##   QEZTA_MANAGE_ORG_SETTINGS=true and QEZTA_ORG_BILLING_EMAIL set.
+##
+## Both variables are read in orgs/Qezta/terragrunt.hcl.
 ##
 ## Not settable through the API or provider (do these by hand in
 ## Settings → Authentication security): requiring two-factor authentication.
 {lib, ...}: let
   members = import ./qezta-members.nix;
   enabled = "\${var.manage_org_settings ? 1 : 0}";
+  actionsPolicy = "\${var.manage_actions_policy ? 1 : 0}";
 in {
   variable = {
     manage_org_settings = {
-      description = "Manage org settings, Actions policy and membership (needs admin:org).";
+      description = "Manage org settings and membership (needs admin:org).";
       type = "bool";
       default = false;
+    };
+    manage_actions_policy = {
+      description = "Manage the org Actions policy: allowed actions and required SHA pins (needs admin:org).";
+      type = "bool";
+      default = true;
     };
     org_billing_email = {
       description = "Billing email for the Qezta org. From the environment; never committed.";
@@ -44,12 +56,27 @@ in {
     ];
   };
 
-  ## Current policy, codified. TODO(divit): switch to allowed_actions =
-  ## "selected" and sha_pinning_required = true once every repo pins by SHA.
+  ## Actions run only from GitHub, from Qezta itself, or from the publishers
+  ## listed here, and every `uses:` must name a full commit SHA. Pins live in
+  ## infra-nixCfg's lib/gha-pins.nix; a new third-party action needs a line
+  ## here before a workflow can use it.
   resource.github_actions_organization_permissions.qezta = {
-    count = enabled;
+    count = actionsPolicy;
     enabled_repositories = "all";
-    allowed_actions = "all";
+    allowed_actions = "selected";
+    allowed_actions_config = {
+      github_owned_allowed = true;
+      verified_allowed = false;
+      patterns_allowed = [
+        "DeterminateSystems/magic-nix-cache-action@*"
+        "DeterminateSystems/update-flake-lock@*"
+        "googleapis/release-please-action@*"
+        "lowlighter/metrics@*"
+        "nixbuild/nix-quick-install-action@*"
+        "peter-evans/create-pull-request@*"
+      ];
+    };
+    sha_pinning_required = true;
   };
 
   locals.org_members = members;
