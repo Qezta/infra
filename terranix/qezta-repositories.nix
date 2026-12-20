@@ -59,16 +59,6 @@
     topics = ["dns" "github" "infrastructure" "nix" "opentofu" "qezta" "spaceship" "terragrunt" "terranix"];
     delete_branch_on_merge = false;
   };
-  "qezta-website" = {
-    ## Decommissioned 2026-11-19: divit.qezta.com and qezta.com now deploy
-    ## from Qezta/divit and Qezta/site (Vercel projects divit and site).
-    description = "Archived: superseded by Qezta/divit (divit.qezta.com) and Qezta/site (qezta.com)";
-    homepage_url = "https://qezta.com";
-    visibility = "public";
-    topics = ["archived" "qezta" "svelte" "vercel"];
-    delete_branch_on_merge = false;
-    archived = true;
-  };
   "site" = {
     description = "qezta.com: marketing site for Qezta";
     homepage_url = "https://qezta.com";
