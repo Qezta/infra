@@ -131,6 +131,7 @@ flowchart LR
 | Rulesets | `terranix/qezta-rulesets.nix` | Public repos: PRs required, no force push or deletion; admins bypass only within a PR |
 | Actions policy | `terranix/qezta-org.nix` | On by default (`QEZTA_MANAGE_ACTIONS_POLICY`); allow-listed actions only, every `uses:` pinned to a SHA |
 | Org settings | `terranix/qezta-org.nix` | Behind a flag (`QEZTA_MANAGE_ORG_SETTINGS`); requiring 2FA must be done by hand (not in the API) |
+| Vercel app access | `terranix/qezta-vercel-github-app.nix` | Grants the Vercel GitHub app each Vercel project's repo (from `qezta-vercel-projects.nix`); off until its installation id is set |
 
 ## Credential setup
 
