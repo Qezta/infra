@@ -111,6 +111,7 @@ flowchart LR
   root --> tn["terranix/"]
   root --> docs["docs/<br/>remote state · decisions"]
   root --> fl["flake/<br/>devshell · checks · workflows"]
+  root --> ts["tests/<br/>pytest on the JSON · nix-unit on the Nix"]
   tn --> t1["qezta-github.nix<br/>repositories · workflow permissions"]
   tn --> t2["qezta-repositories.nix<br/>repository map"]
   tn --> t3["qezta-teams.nix<br/>teams · members · access"]
@@ -119,6 +120,13 @@ flowchart LR
   tn --> t6["qezta-ci.nix<br/>infra-apply environment"]
   tn --> t7["qezta-dns.nix<br/>Cloudflare DNS · Email Routing"]
 ```
+
+Two test suites run in `nix flake check` and so gate every PR.
+`tests/test_terranix.py` (pytest) checks the generated OpenTofu JSON.
+`tests/nix/` (nix-unit) checks the Nix side: the repository map's keys and
+values, the rulesets built from it, and the team access derived from the
+company projection. Run them alone with `nix-unit --flake .#tests` in the
+devshell.
 
 ## GitHub Organization
 
