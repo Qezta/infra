@@ -1,44 +1,68 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+This repository declares Qezta's live organization infrastructure. A mistake
+or a vulnerability here can change GitHub org settings, repositories, teams,
+`qezta.com` DNS, Vercel projects, Hugging Face repositories, CI workflows, or
+how secrets and OpenTofu state are handled.
 
-| Version | Supported |
-| ------- | ------------------ |
-| Latest | :white_check_mark: |
-| Older | :x: |
+## Scope
 
-Security patches are released for the latest version. Older versions may
-receive fixes at the maintainers' discretion.
+In scope:
 
-## Reporting a Vulnerability
+- Configuration in this repository that manages the GitHub organization,
+  repositories, teams, rulesets, and Actions policy
+- `qezta.com` DNS, Email Routing, and the nameserver cutover
+- Vercel projects and domains declared here
+- The Hugging Face organization (`huggingface.co/Qezta`) as managed here
+- CI workflows, the `infra-apply` environment, and remote-state design
+- How credentials are loaded from [Qezta/secrets](https://github.com/Qezta/secrets)
+  and kept out of git, state, and logs
 
-**Please do not open a public issue for suspected security vulnerabilities.**
+Out of scope:
 
-Report privately through
-[GitHub Security Advisories](https://github.com/Qezta/infra/security/advisories/new)
-for this repository. If private reporting isn't available in your environment,
-contact the maintainers through the contact link on their GitHub profile.
+- Vulnerabilities in third-party providers or dependencies; report those to
+  their maintainers
+- Testing, scanning, or exploiting live production infrastructure, DNS, mail,
+  Vercel, Hugging Face, or GitHub org settings
+
+Do not test against live production infrastructure or DNS. Use the Terranix
+outputs, `nix flake check`, and `tofu validate`. If you need a provider-backed
+plan, coordinate with the maintainers first.
+
+## Reporting a vulnerability
+
+**Do not open a public issue for suspected security vulnerabilities.**
+
+Report privately by either:
+
+- Emailing **security@qezta.com**
+- Opening a [GitHub Security Advisory](https://github.com/Qezta/infra/security/advisories/new)
+  on this repository
 
 A useful report includes:
 
-1. A clear description of the vulnerability and its impact
-1. Steps to reproduce, or a proof-of-concept
-1. Affected versions or commits
-1. Any known mitigations or workarounds
+1. What is affected (stack, resource, workflow, or credential path)
+1. The impact you expect on the org, DNS, or hosted services
+1. Steps to reproduce from this repository, without exercising the issue
+   against production
+1. Any known mitigations
 
-## Response Timeline
+If a secret, token, or state file may have leaked, say so in the private
+report so it can be rotated. Do not paste the secret into a public issue,
+pull request, or advisory comment that others can see.
+
+## Response timeline
 
 - **Acknowledgement:** within 3 business days
-- **Triage & severity assessment:** within 7 business days
-- **Patch for critical issues:** target within 30 days
+- **Triage and severity assessment:** within 7 business days
+- **Fix for critical issues:** targeted as soon as a safe change can be
+  planned and applied; live DNS and org settings may need a staged rollout
 
-## Disclosure Policy
+We will keep you updated until the issue is resolved.
 
-We follow coordinated disclosure: we will work with you on a fix and agree on a
-disclosure date before any public announcement. Please give us a reasonable
-window before publishing details.
+## Disclosure
 
-______________________________________________________________________
-
-<sub>Optional: tailor the supported-versions table, response timeline, and
-reporting channel to your project's release cadence and community norms.</sub>
+We follow coordinated disclosure. We will work with you on a fix and agree on
+a disclosure date before any public announcement. Please give us a reasonable
+window before publishing details, especially when the issue affects live DNS
+or organization access.

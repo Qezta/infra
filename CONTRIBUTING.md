@@ -1,74 +1,93 @@
-# Contributing to {project-name}
+# Contributing
 
-Thanks for your interest in contributing — bug reports, fixes, documentation,
-and ideas are all welcome.
+This repository is Qezta's infrastructure as code: the GitHub organization,
+repositories, teams, `qezta.com` DNS, Vercel projects, and the Hugging Face
+org. Changes here can affect live systems. Read the [README](README.md) before
+opening a pull request.
 
-## Ways to Contribute
+## Workflow
 
-- **Bug reports** — open an issue with reproduction steps
-- **Fixes and features** — open a pull request
-- **Documentation** — improvements to the README, examples, or comments
-- **Reviews** — testing, triaging, and reviewing open issues and PRs
+1. Open an issue first for anything non-trivial, so the approach can be agreed
+   before a plan is written.
+1. Work on a branch (`feat/...`, `fix/...`, `docs/...`). `main` only accepts
+   pull requests.
+1. Use [Conventional Commits](https://www.conventionalcommits.org):
+   `feat(dns): add record`, `fix(github): ...`, `docs: ...`.
+1. Keep each pull request focused on one stack or concern when you can.
 
-## Development Workflow
+## Development
 
-1. Create a branch from `main`:
-   - `feat/short-description` for new functionality
-   - `fix/short-description` for bug fixes
-   - `docs/short-description` for documentation-only changes
-1. Make focused, atomic commits — one logical change per commit
-1. Follow [Conventional Commits](https://www.conventionalcommits.org/) for
-   commit messages
-1. Run the formatter, linter, and tests for your change before pushing
-1. Push your branch and open a pull request against `main`
+The repository is a Nix flake. Enter the environment, format, and run the same
+checks CI runs:
 
-## Commit Messages
-
-```
-<type>(<scope>): <short summary>
-
-<body explaining the what and why>
-
-<footer with issue references>
+```sh
+nix develop              # opentofu, terragrunt, gh, alejandra, age
+nix fmt                  # alejandra, mdformat, tofu fmt, deadnix, statix
+nix flake check -L       # invariant tests and pre-commit hooks
 ```
 
-Common types: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `ci`, `perf`,
-`build`.
+Plan a stack with Terragrunt. Terranix compiles the Nix modules to OpenTofu
+JSON at plan time:
 
-## Pull Requests
+```sh
+cd orgs/Qezta            # or dns/qezta.com, vercel/Qezta, huggingface/Qezta
+terragrunt plan
+```
 
-A good pull request includes:
+Edit the Terranix sources under `terranix/`, the Terragrunt units, and the
+flake. Do not hand-edit generated files:
 
-- A clear title describing the change
-- A description of **why** the change is needed (link the issue if there is one)
-- A summary of the approach and any trade-offs considered
-- Notes on testing — what you ran, what you couldn't run, and why
-- Screenshots or recordings for any user-visible change
+- `main.tf.json` and `backend.tf` in each stack (git-ignored; Terragrunt
+  writes them)
+- `.github/workflows/*.yml` (rendered from `flake/actions/`; change the Nix
+  and run `nix run .#render-workflows`)
+- `data/company/projection.json` (exported from the private
+  [Qezta/company](https://github.com/Qezta/company) spec; see
+  [data/company/README.md](data/company/README.md))
 
-PRs are reviewed on a best-effort basis. Expect discussion, requested changes,
-and patience — maintainers are volunteers unless stated otherwise.
+Provider credentials come from [Qezta/secrets](https://github.com/Qezta/secrets)
+as age-encrypted files and are decrypted at plan time. Never commit plaintext
+secrets, tokens, `.tfvars`, Terraform state, or unencrypted `.env` files. See
+[secrets/README.md](secrets/README.md) and the README's credential setup.
 
-## Reporting Issues
+## Pull requests
 
-Open an issue with:
+A useful pull request includes:
 
-- A clear, descriptive title
-- Steps to reproduce (or a minimal failing example)
-- Expected vs. actual behavior
-- Your environment: OS, language/runtime version, relevant configuration
-- Any relevant logs, stack traces, or screenshots
+- Why the change is needed
+- Which stacks it touches (`orgs/Qezta`, `dns/qezta.com`, `vercel/Qezta`,
+  `huggingface/Qezta`)
+- The `terragrunt plan` output, or a note that you could not plan (no
+  credentials, remote state not enabled) and what you ran instead
+  (`nix flake check`, `tofu validate`)
+- Blast radius: what would change on GitHub, DNS, Vercel, or Hugging Face if
+  this were applied, including anything that is hard to undo
+
+Do not apply from a pull request. Merges to `main` apply only after approval
+in the `infra-apply` environment, once remote state is enabled. Until then,
+maintainers apply by hand after reviewing the plan.
+
+CI currently runs `nix flake check` and `tofu validate` on every relevant
+pull request. `tofu plan` comments appear once `REMOTE_STATE_ENABLED` is set;
+see [docs/remote-state.md](docs/remote-state.md).
+
+## Reporting issues
+
+Open an issue with a clear title, what you expected, what happened, and the
+stack or command involved. Do not paste tokens, state files, or decrypted
+secrets.
 
 ## Code of Conduct
 
-All contributors are expected to follow the project's
-[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
+All contributors follow [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
 ## Security
 
-Report security issues privately — see [`SECURITY.md`](SECURITY.md). **Do not**
-open a public issue for suspected vulnerabilities.
+Report security issues privately as described in [`SECURITY.md`](SECURITY.md).
+Do not open a public issue for suspected vulnerabilities, leaked credentials,
+or live-infrastructure findings.
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the
+By contributing, you agree that your contributions are licensed under the
 same license as the project (see [`LICENSE`](LICENSE)).
