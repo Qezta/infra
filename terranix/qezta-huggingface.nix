@@ -65,6 +65,8 @@ in {
       models;
 
     ## The org card: huggingface.co/spaces/Qezta/README renders on the org page.
+    ## Keep index.html out of the card folder: the Hub shows it instead of
+    ## README.md.
     ## Replaced (so re-pushed) when the card or the Space's drift state
     ## changes. Destroying it leaves the Space in place.
     terraform_data.org_card = {

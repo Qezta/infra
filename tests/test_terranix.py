@@ -311,6 +311,13 @@ def test_org_card_targets_the_org_readme_space(huggingface):
     assert card["triggers_replace"]["card"] == cmd.split()[-1]
 
 
+def test_org_card_is_the_readme():
+    card = os.environ.get("QEZTA_HF_ORG_CARD") or pytest.skip("QEZTA_HF_ORG_CARD not set")
+    files = os.listdir(card)
+    assert "README.md" in files
+    assert "index.html" not in files, "the Hub shows index.html instead of README.md"
+
+
 def test_org_card_drift_feeds_its_trigger(huggingface):
     probe = huggingface["data"]["external"]["org_card_state"]
     assert probe["query"]["repo"] == "Qezta/README"

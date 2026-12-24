@@ -19,6 +19,7 @@
         QEZTA_GITHUB_JSON = config.packages.qezta-github-json;
         QEZTA_VERCEL_JSON = config.packages.qezta-vercel-json;
         QEZTA_HUGGINGFACE_JSON = config.packages.qezta-huggingface-json;
+        QEZTA_HF_ORG_CARD = ../huggingface/org-card;
       } ''
         cd ${src}
         pytest -p no:cacheprovider -v tests
