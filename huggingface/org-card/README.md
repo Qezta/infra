@@ -45,6 +45,10 @@ pinned: false
     <div class="links">
       <a href="https://qezta.com">qezta.com</a>
       <a href="https://github.com/Qezta">GitHub</a>
+      <a href="https://x.com/QeztaHQ">X</a>
+      <a href="https://mastodon.social/@Qezta" rel="me">Mastodon</a>
+      <a href="https://bsky.app/profile/qezta.bsky.social">Bluesky</a>
+      <a href="https://www.linkedin.com/company/qezta">LinkedIn</a>
       <a href="https://divit.qezta.com">divit.qezta.com</a>
     </div>
   </div>
