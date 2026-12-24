@@ -13,11 +13,11 @@ pinned: false
   .qezta { font-family: ui-sans-serif, system-ui, sans-serif; line-height: 1.55; }
   .qezta h1, .qezta h2 { margin: 0; font-weight: 650; letter-spacing: -0.02em; }
   .qezta h1 { font-size: 2rem; }
-  .qezta h2 { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #a21caf; }
+  .qezta h2 { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: #c026d3; }
   .qezta a { color: inherit; text-underline-offset: 3px; }
   .hero { display: flex; gap: 1.25rem; align-items: center; padding: 0.25rem 0 1.25rem; }
   .hero img { width: 92px; height: 92px; border-radius: 22px; }
-  .lede { margin: 0.4rem 0 0.85rem; max-width: 38rem; color: #3f3f46; }
+  .lede { margin: 0.4rem 0 0.85rem; max-width: 38rem; }
   .links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .links a {
     text-decoration: none;
@@ -29,10 +29,10 @@ pinned: false
     font-size: 0.9rem;
   }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin: 0.75rem 0 1.25rem; }
-  .card { border: 1px solid #f5d0fe; border-radius: 14px; padding: 0.9rem 1rem; background: #fff; }
-  .card p { margin: 0.35rem 0 0; color: #3f3f46; }
+  .card { border: 1px solid rgba(192, 38, 211, 0.5); border-radius: 14px; padding: 0.9rem 1rem; }
+  .card p { margin: 0.35rem 0 0; }
   .card a { text-decoration: none; font-weight: 600; }
-  .fine { color: #71717a; font-size: 0.8rem; }
+  .fine { opacity: 0.8; font-size: 0.8rem; }
 </style>
 
 <div class="qezta">
