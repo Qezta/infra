@@ -72,7 +72,7 @@ pinned: false
 <p class="fine">
   <a href="mailto:hello@qezta.com">hello@qezta.com</a> ·
   security reports to <a href="mailto:security@qezta.com">security@qezta.com</a><br />
-  The Qezta torus logo is a trademark of Qezta (OPC) Pvt. Ltd. © 2025–2026 Qezta (OPC) Pvt. Ltd.
+  The Qezta torus logo is a trademark of Qezta (OPC) Pvt. Ltd. © 2025 Qezta (OPC) Pvt. Ltd.
 </p>
 
 </div>
